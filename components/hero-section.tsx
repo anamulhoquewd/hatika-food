@@ -6,7 +6,7 @@ export function HeroSection({ settings }: { settings: SettingsDTO }) {
   const heroImage = settings.heroImageUrl || "/hero-organic-food.png";
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
+      <div className="mx-auto grid w-full max-w-6xl items-center px-4 pt-8 md:grid-cols-2 md:pt-10">
         <div className="flex flex-col gap-6 text-center md:text-left">
           <span className="mx-auto w-fit rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-foreground md:mx-0">
             শতভাগ খাঁটি ও প্রাকৃতিক
@@ -33,7 +33,7 @@ export function HeroSection({ settings }: { settings: SettingsDTO }) {
             </a>
           </div>
         </div>
-        <div className="relative">
+        {/* <div className="relative">
           <div
             className="absolute -inset-4 rounded-[2.5rem] bg-accent/40 blur-2xl"
             aria-hidden
@@ -48,7 +48,7 @@ export function HeroSection({ settings }: { settings: SettingsDTO }) {
               className="h-full w-full object-cover"
             />
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );

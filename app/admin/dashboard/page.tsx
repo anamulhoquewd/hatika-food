@@ -9,7 +9,7 @@ import { LogOut, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
-const MAX_PRODUCTS = 5;
+const MAX_PRODUCTS = 1000;
 
 interface ProductForm {
   name: string;
@@ -91,7 +91,7 @@ export default function AdminDashboardPage() {
   async function saveProduct(e: React.FormEvent) {
     e.preventDefault();
     if (!editingId && products.length >= MAX_PRODUCTS) {
-      flash("সর্বোচ্চ ৫টি পণ্য যোগ করা যাবে।");
+      flash("সর্বোচ্চ ১০০০টি পণ্য যোগ করা যাবে।");
       return;
     }
     const payload = {
