@@ -6,7 +6,9 @@ import type { ProductDTO, SettingsDTO } from "./types"
 
 export async function getProducts(): Promise<ProductDTO[]> {
   await connectToDatabase()
-  const docs = await Product.find({}).sort({ position: 1, createdAt: 1 }).limit(5).lean()
+  const docs = await Product.find({})
+    .sort({ position: 1, createdAt: 1 })
+    .lean();
   return docs.map((d: any) => ({
     _id: String(d._id),
     name: d.name,

@@ -392,7 +392,7 @@ export function ProductsOrder({
                   onChange={(e) =>
                     setForm((f) => ({ ...f, address: e.target.value }))
                   }
-                  placeholder="বাসা, রোড, এলাকা, জেলা"
+                  placeholder="বাসা, রোড, থানা, জেলা"
                   required
                 />
               </div>
