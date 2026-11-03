@@ -9,9 +9,10 @@ const productSchema = new Schema(
     discountPrice: { type: Number, default: 0 },
     imageUrl: { type: String, default: "" },
     position: { type: Number, default: 0 },
+    isDeliveryFree: { type: Boolean, default: false },
   },
   { timestamps: true },
-)
+);
 
 /* Single settings document */
 const settingsSchema = new Schema(

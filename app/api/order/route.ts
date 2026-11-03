@@ -39,6 +39,7 @@ export async function POST(req: NextRequest) {
 
     /* Recompute all prices server-side; never trust client totals. */
     const orderItems: OrderItem[] = []
+    let hasPaidDeliveryItem = false
     for (const item of items) {
       const qty = Math.floor(Number(item.quantity))
       if (!Number.isFinite(qty) || qty <= 0 || qty > 100) {
@@ -47,6 +48,9 @@ export async function POST(req: NextRequest) {
       const product: any = await Product.findById(item.productId).lean()
       if (!product) {
         return NextResponse.json({ error: "পণ্য খুঁজে পাওয়া যায়নি।" }, { status: 400 })
+      }
+      if (product.isDeliveryFree !== true) {
+        hasPaidDeliveryItem = true
       }
       const unitPrice = product.discountPrice > 0 ? product.discountPrice : product.price
       orderItems.push({
@@ -59,8 +63,11 @@ export async function POST(req: NextRequest) {
     }
 
     const subtotal = orderItems.reduce((sum, i) => sum + i.lineTotal, 0)
-    const shippingCharge =
-      shippingType === "inside" ? settings.insideDhakaCharge ?? 60 : settings.outsideDhakaCharge ?? 120
+    const shippingCharge = hasPaidDeliveryItem
+      ? shippingType === "inside"
+        ? settings.insideDhakaCharge ?? 60
+        : settings.outsideDhakaCharge ?? 120
+      : 0
     const total = subtotal + shippingCharge
 
     const order: OrderPayload = {

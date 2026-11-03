@@ -20,6 +20,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   if (body.discountPrice !== undefined) update.discountPrice = Number(body.discountPrice) || 0
   if (body.imageUrl !== undefined) update.imageUrl = String(body.imageUrl)
   if (body.position !== undefined) update.position = Number(body.position) || 0
+  if (body.isDeliveryFree !== undefined)
+    update.isDeliveryFree = Boolean(body.isDeliveryFree);
 
   const product = await Product.findByIdAndUpdate(id, update, { new: true }).lean()
   if (!product) {

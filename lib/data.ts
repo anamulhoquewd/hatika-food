@@ -15,6 +15,7 @@ export async function getProducts(): Promise<ProductDTO[]> {
     discountPrice: d.discountPrice ?? 0,
     imageUrl: d.imageUrl ?? "",
     position: d.position ?? 0,
+    isDeliveryFree: d.isDeliveryFree ?? false,
   }))
 }
 

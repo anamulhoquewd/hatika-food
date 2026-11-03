@@ -10,6 +10,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
+import { Button } from "./ui/button";
 
 function effectivePrice(p: ProductDTO) {
   return p.discountPrice > 0 ? p.discountPrice : p.price;
@@ -93,10 +94,16 @@ export function ProductsOrder({
     (sum, i) => sum + effectivePrice(i.product) * i.qty,
     0,
   );
-  const shippingCharge =
+  const configuredShippingCharge =
     shippingType === "inside"
       ? settings.insideDhakaCharge
       : settings.outsideDhakaCharge;
+  const hasOnlyFreeDeliveryItems =
+    selectedItems.length > 0 &&
+    selectedItems.every((item) => item.product.isDeliveryFree);
+  const shippingCharge = hasOnlyFreeDeliveryItems
+    ? 0
+    : configuredShippingCharge;
   const total = subtotal + (selectedItems.length > 0 ? shippingCharge : 0);
 
   function handleCheckoutStart() {
@@ -198,7 +205,7 @@ export function ProductsOrder({
             এখনো কোনো পণ্য যোগ করা হয়নি।
           </p>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 grid-cols-2 lg:grid-cols-4">
             {products.map((p) => {
               const qty = quantities[p._id] ?? 0;
               const price = effectivePrice(p);
@@ -227,10 +234,8 @@ export function ProductsOrder({
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col gap-3 p-5">
-                    <h3 className="text-lg font-semibold text-foreground">
-                      {p.name}
-                    </h3>
+                  <div className="flex flex-1 flex-col gap- p-2">
+                    <h3 className="font-semibold text-foreground">{p.name}</h3>
                     <div className="mt-auto flex items-center gap-2">
                       <span className="text-xl font-bold text-primary">
                         ৳{price}
@@ -242,21 +247,28 @@ export function ProductsOrder({
                       )}
                     </div>
                     <div className="flex items-center rounded-full border border-border bg-primary p-1.5">
-                      <button
-                        type="button"
+                      <Button
                         aria-label="Add to cart"
                         onClick={() => {
                           toast.success(`${p.name} কার্টে যোগ হয়েছে`, {
                             position: "top-center",
+                            action: {
+                              label: "View order",
+                              onClick: () => {
+                                document
+                                  .getElementById("order")
+                                  ?.scrollIntoView({ behavior: "smooth" });
+                              },
+                            },
+                            // duration: 60000,
                           });
                           setQty(p._id, qty + 1);
                         }}
                         disabled={qty > 0}
-                        className="flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50 text-white"
+                        className="w-full disabled:cursor-not-allowed disabled:opacity-50 text-white"
                       >
-                        <Plus className="h-4 w-4" />
                         {qty > 0 ? "Added to cart" : "Add to cart"}
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 </div>
@@ -441,7 +453,7 @@ export function ProductsOrder({
                       </span>
                     </span>
                     <span className="font-semibold text-primary">
-                      ৳{opt.charge}
+                      ৳{hasOnlyFreeDeliveryItems ? 0 : opt.charge}
                     </span>
                   </label>
                 ))}

@@ -19,13 +19,14 @@ export interface OrderPayload {
 }
 
 export interface ProductDTO {
-  _id: string
-  name: string
-  description: string
-  price: number
-  discountPrice: number
-  imageUrl: string
-  position: number
+  _id: string;
+  name: string;
+  description: string;
+  price: number;
+  discountPrice: number;
+  imageUrl: string;
+  position: number;
+  isDeliveryFree: boolean;
 }
 
 export interface SettingsDTO {
