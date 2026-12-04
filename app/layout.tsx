@@ -1,42 +1,44 @@
-import { MetaPixel } from "@/components/meta-pixel";
-import { Analytics } from "@vercel/analytics/next";
-import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri } from "next/font/google";
-import "./globals.css";
-import { Toaster } from "sonner";
+import { Analytics } from "@vercel/analytics/next"
+import type { Metadata, Viewport } from "next"
+import { Fraunces, Hind_Siliguri } from "next/font/google"
+import { Toaster } from "sonner"
+import "./globals.css"
 
-const hindSiliguri = Hind_Siliguri({
-  subsets: ["bengali", "latin"],
+const hind = Hind_Siliguri({
+  subsets: ["bengali"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-bengali",
-  display: "swap",
-});
-
+  variable: "--font-hind",
+})
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["700"],
+  style: ["italic"],
+  variable: "--font-fraunces",
+})
 export const metadata: Metadata = {
-  title: "HATIKA FOOD — খাঁটি ও প্রাকৃতিক খাবার",
+  title: "Tiltil — স্বাস্থ্যকর খাবার, প্রতিদিন",
   description:
-    "হাটিকা ফুডস — স্বাস্থ্যকর, ভেজালমুক্ত ও প্রাকৃতিক খাবার এখন আপনার দরজায়। এখনই অর্ডার করুন।",
-  generator: "github.com/anamulhoquewd",
-};
-
+    "বিশুদ্ধ মধু, বাদাম, ঘি আর বীজ—আপনার পরিবারের জন্য যত্ন করে বাছাই করা স্বাস্থ্যকর খাবার।",
+  generator: "Dev ~ Anam",
+}
 export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#0379C6",
-};
-
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5EDE0" },
+    { media: "(prefers-color-scheme: dark)", color: "#2c1d15" },
+  ],
+  userScalable: false,
+}
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="bn" className={`light ${hindSiliguri.variable}`}>
-      <body className="font-sans antialiased">
+    <html lang="bn" suppressHydrationWarning>
+      <body className={`${hind.variable} ${fraunces.variable} antialiased`}>
         {children}
-        <MetaPixel pixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID} />
+        <Toaster position="bottom-center" richColors />
         {process.env.NODE_ENV === "production" && <Analytics />}
-        <Toaster />
       </body>
     </html>
-  );
+  )
 }

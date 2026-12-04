@@ -1,419 +1,137 @@
-# Hatika Food
+# Tiltil
 
-Hatika Food is a modern food-ordering and product-selling web application built with Next.js. It is designed for a local food brand that wants to showcase premium products, accept customer orders online, and manage product listings and campaign settings from an admin dashboard.
+Tiltil is a Next.js storefront backed by a versioned Hono API for user, product, and cash-on-delivery order management.
 
-The platform is tailored for a Bangla-speaking audience and supports local product marketing, simple order collection, and admin-side content control.
+## Tech stack
 
-## Overview
-
-This software helps a business to:
-
-- showcase products with image, price, and discount information
-- let customers choose products and quantities easily
-- collect shipping and customer details
-- calculate subtotal and delivery charges
-- submit an order to the backend
-- notify the business through email and Google Sheets
-- manage products and homepage settings from a private admin panel
-
-## Business Purpose
-
-Hatika Food is not just a typical online store. It is structured as a lightweight conversion-focused commerce app for a food brand that sells premium products such as mustard oil, honey, and ghee.
-
-The software is designed around a simple business flow:
-
-1. Visitors land on the home page
-2. They browse offers and products
-3. They select quantities
-4. They fill in shipping information
-5. The order is processed and stored in the system
-6. The business receives an email and an entry in Google Sheets
-7. Admins update product and website content through the dashboard
-
-## User Experience (Customer UX)
-
-### Customer Journey
-
-The customer flow is intentionally simple and conversion-focused:
-
-1. Open the homepage
-2. View hero banner, promotional countdown, and special offer
-3. Review product cards with price and discount info
-4. Increase or decrease item quantity
-5. Fill in name, phone number, delivery address, and optional email
-6. Choose delivery type: inside Dhaka or outside Dhaka
-7. Submit order
-8. Redirect to a success page with a confirmation message
-
-### UX Principles
-
-- lightweight and mobile-friendly interface
-- clear pricing and discount display
-- minimal form friction
-- instant product selection controls
-- order summary before final submission
-- simple confirmation page after successful order
-
-### Customer Form Validation
-
-The order API validates:
-
-- customer name
-- phone number
-- address
-- at least one product selection
-- valid shipping type
-- valid item quantities
-
-If something is missing or invalid, the system responds with a clear error message.
-
-## Admin Experience (Admin UX)
-
-### Admin Access
-
-The admin panel is protected by JWT-based authentication.
-
-Admin login uses:
-
-- phone number
-- password
-
-After successful login, a token is stored in localStorage and used for protected API requests.
-
-### Admin Dashboard Features
-
-The dashboard supports two main tabs:
-
-1. Products
-   - add new product
-   - edit existing product
-   - delete product
-   - set price, discounted price, image URL, and position
-   - maximum 5 products limit
-
-2. Settings
-   - homepage headline and description
-   - hero image
-   - contact phone
-   - countdown timer configuration
-   - offer section content
-   - delivery charges for inside/outside Dhaka
-   - success page title and success message
-
-### Admin Workflow
-
-1. Open /admin/login
-2. Login with valid admin account
-3. Access /admin/dashboard
-4. Add or update products and branding settings
-5. Save changes from the admin panel
-6. Return to homepage to view updated content
-
-## System Architecture
-
-This project is built using:
-
-- Next.js 16
-- React 19
+- Next.js 16 with the App Router and React 19
 - TypeScript
-- Tailwind CSS
+- Tailwind CSS 4 and shadcn/ui components
+- Hono API routes
 - MongoDB with Mongoose
-- JWT for admin authentication
-- Nodemailer for order email notifications
-- Google Sheets API for order logging
-- Meta Pixel for marketing analytics and conversion tracking
+- Cookie-based authentication with signed cookies and JWTs
+- Cloudflare R2 and Nodemailer integrations
 
-## Meta Pixel / Facebook Pixel Integration
+## Getting started
 
-This project includes a Meta Pixel integration for tracking user behavior on the landing page and purchase flow.
+### Requirements
 
-### What it tracks
+- Node.js compatible with the installed Next.js version
+- pnpm
+- A MongoDB connection string
 
-The app sends standard Meta events, including:
-
-- PageView
-- ViewContent
-- AddToCart
-- InitiateCheckout
-- Lead
-- Purchase
-
-These events are fired from the frontend when users browse products and complete an order flow.
-
-### Where it is implemented
-
-- Root layout loads the Pixel script globally via [app/layout.tsx](app/layout.tsx)
-- Pixel helper logic lives in [components/meta-pixel.tsx](components/meta-pixel.tsx)
-- Product/order interactions trigger events in [components/products-order.tsx](components/products-order.tsx)
-
-### Tracking flow
-
-1. The app loads the Meta Pixel script on the app shell
-2. Each page change triggers a PageView event
-3. Product cards trigger ViewContent and AddToCart events
-4. When checkout starts, the app tracks InitiateCheckout
-5. On successful order submission, it sends Lead and Purchase events
-
-### Required environment variable
-
-Add the Pixel ID in the environment:
-
-```env
-NEXT_PUBLIC_META_PIXEL_ID=your_meta_pixel_id
-```
-
-If this variable is missing, the Pixel script is not loaded and no tracking events are sent.
-
-This is optional for core app functionality, but important for ad performance and conversion tracking.
-
-## Data Flow
-
-### Product and Settings Data Flow
-
-- Frontend pages fetch product and settings data from server-side data helpers
-- MongoDB is accessed via Mongoose models
-- Product pages and homepage render data from the database
-- Admin actions update those same MongoDB collections through protected API routes
-
-### Order Data Flow
-
-1. Customer selects products and enters order form data
-2. Browser sends POST request to /api/order
-3. Server validates the payload
-4. Server fetches product details from MongoDB
-5. Server recalculates pricing from server-side data
-6. Order object is created with subtotal, shipping charge, and total
-7. Server triggers side effects in parallel:
-   - email notification
-   - Google Sheet row append
-8. API responds with success status
-9. Customer is redirected to the success page
-
-### Example Order Data Flow
-
-Customer -> Frontend form -> /api/order -> MongoDB product lookup -> order validation -> email + Google Sheets -> success page
-
-## API and Backend Structure
-
-### Public Routes
-
-- GET /api/products
-- POST /api/order
-- GET /api/settings
-
-### Protected Admin Routes
-
-- POST /api/admin/login
-- GET /api/products
-- POST /api/products
-- PUT /api/products/[id]
-- DELETE /api/products/[id]
-- PUT /api/settings
-
-Protected routes verify the JWT Bearer token before allowing access.
-
-## Database Structure
-
-The app uses MongoDB collections for:
-
-- Product
-- Settings
-- Admin
-
-### Product Model
-
-Fields include:
-
-- name
-- description
-- price
-- discountPrice
-- imageUrl
-- position
-- timestamps
-
-### Settings Model
-
-Fields include:
-
-- heroHeadline
-- heroDescription
-- heroImageUrl
-- contactPhone
-- countdownEndsAt
-- countdownHeadline
-- countdownEnabled
-- offerHeadline
-- offerOldPrice
-- offerNewPrice
-- offerDescription
-- insideDhakaCharge
-- outsideDhakaCharge
-- successTitle
-- successMessage
-- key (global settings record)
-
-### Admin Model
-
-Fields include:
-
-- phone
-- passwordHash
-
-## Notifications and Integrations
-
-### Email Notifications
-
-The app can send a structured order email using either:
-
-- Gmail SMTP via GMAIL_USER and GMAIL_APP_PASSWORD
-- custom SMTP via SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS
-
-The email is sent to ORDER_NOTIFY_EMAIL if configured, or falls back to the configured sender account.
-
-### Google Sheets Integration
-
-The order can also be appended to a Google Sheet using a service account or the legacy split credentials format.
-
-This is useful for tracking orders manually or integrating with spreadsheet reporting workflows.
-
-If credentials are not configured, the app logs a message and continues without failing the order.
-
-## Default Admin Credentials
-
-The seed script creates an admin user automatically if it does not exist.
-
-Default login details:
-
-- Phone: 01580965762
-- Password: hatika@5762
-
-These values are generated through the seed script and are intended for development and local setup.
-
-## Local Setup
-
-### 1. Install dependencies
-
-```bash
-npm install
-```
-
-or if using pnpm:
+### Install and run
 
 ```bash
 pnpm install
 ```
 
-### 2. Create environment variables
+Create a local environment file from the example:
 
-Create a .env file in the project root with the following values:
-
-```env
-MONGODB_URI=mongodb://localhost:27017/hatika-food
-JWT_SECRET=your_super_secret_key
-NEXT_PUBLIC_META_PIXEL_ID=your_meta_pixel_id
-
-GMAIL_USER=your_email@gmail.com
-GMAIL_APP_PASSWORD=your_app_password
-ORDER_NOTIFY_EMAIL=your_business_email@example.com
-
-GOOGLE_SHEET_ID=your_google_sheet_id
-GOOGLE_SERVICE_ACCOUNT_EMAIL=service-account@project.iam.gserviceaccount.com
-GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+```powershell
+Copy-Item .env.example .env.local
 ```
 
-You may also use the alternative GCP_SERVICE_ACCOUNT JSON environment variable if needed.
+Update the values in `.env.local` with your own development credentials. Do not commit this file or put real credentials in `.env.example`.
 
-### 3. Seed the database
+Start the development server:
 
 ```bash
-npm run seed
+pnpm dev
 ```
 
-This creates:
+Open [http://localhost:3000](http://localhost:3000).
 
-- default admin user
-- default settings document
-- example products
+## Environment variables
 
-### 4. Run the app
+Set the variables needed by the features you use:
 
-```bash
-npm run dev
-```
+| Variable | Purpose |
+| --- | --- |
+| `MONGO_URI` | MongoDB connection string. |
+| `JWT_ACCESS_SECRET` | Secret used to sign and verify access JWTs. |
+| `COOKIE_SECRET` | Secret used to sign authentication cookies. |
+| `ALLOWED_ORIGINS` | Comma-separated list of browser origins allowed by API CORS. |
+| `NEXT_PUBLIC_API_URL` | Optional Axios API base URL. Defaults to `/api/v1` on the current origin; set an absolute URL when using a separate API host. |
+| `DOMAIN` | Application URL used to build password-reset links. |
+| `COOKIE_DOMAIN` | Optional cookie domain for deployments spanning subdomains. |
+| `EMAIL_USER`, `EMAIL_PASS` | Gmail credentials used to send password-reset emails. |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_URL` | Cloudflare R2 account ID (or full HTTPS endpoint URL), API credentials, bucket name, and public base URL. |
+| `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_PHONE`, `ADMIN_NID` | Values for the initial administrator, if used by your setup process. |
 
-Then open:
+Use unique, strong secrets and provider-issued credentials in each environment. `NODE_ENV` is set by Next.js.
 
-- http://localhost:3000
-- /admin/login for admin access
+## API
 
-## Project Structure
+The Hono API is mounted at `/api/v1`. A health check is available at:
 
 ```text
-app/
-  admin/
-  api/
-  order/
-  page.tsx
-components/
-lib/
-public/
-script/
+GET /api/v1/health
 ```
 
-Key folders:
+### Users
 
-- app/: Next.js pages and route handlers
-- components/: UI sections and reusable front-end components
-- lib/: database, auth, email, Google Sheet, and type logic
-- public/: static assets
-- scripts/: seed script for database initialization
+| Method | Endpoint | Authentication |
+| --- | --- | --- |
+| `POST` | `/api/v1/users/log-in` | No |
+| `POST` | `/api/v1/users/log-out` | No |
+| `POST` | `/api/v1/users/forgot-password` | No |
+| `PATCH` | `/api/v1/users/reset-password/:resetToken` | No |
+| `POST` | `/api/v1/users/register` | Required |
+| `GET` | `/api/v1/users` | Required |
+| `GET` | `/api/v1/users/me` | Required |
+| `PATCH` | `/api/v1/users/:_id` | Required |
+| `DELETE` | `/api/v1/users/:_id` | Required |
+| `PATCH` | `/api/v1/users/change-password` | Required |
 
-## Deployment Notes
+### Products
 
-This project is designed for deployment on platforms like Vercel or any Node.js hosting environment that supports Next.js.
+| Method | Endpoint | Authentication |
+| --- | --- | --- |
+| `GET` | `/api/v1/products` | No |
+| `GET` | `/api/v1/products/:productId` | No |
+| `GET` | `/api/v1/products/slug/:slug` | No |
+| `POST` | `/api/v1/products/register` | Required |
+| `PATCH` | `/api/v1/products/:productId` | Required |
+| `PATCH` | `/api/v1/products/:productId/images` | Required |
+| `DELETE` | `/api/v1/products/:productId` | Required |
 
-Before deployment:
+### Orders
 
-- set production environment variables
-- configure MongoDB connection string
-- configure email SMTP or Gmail credentials
-- configure Google Sheets API if order logging is required
-- set strong JWT secret values
+| Method | Endpoint         | Authentication |
+| ------ | ---------------- | -------------- |
+| `POST` | `/api/v1/orders` | No             |
 
-## Why This Software Works Well
+The public order endpoint accepts guest COD orders. Send customer and delivery
+details with `items` containing product IDs, quantities, and the cart's expected
+unit prices. Expected prices are used only to detect stale carts: the API
+calculates the order total from current product data and checks stock before
+creating the order.
 
-This project is effective because it combines:
+Authentication uses the `accessToken` cookie. The API accepts credentials and uses the configured `ALLOWED_ORIGINS` list for CORS.
 
-- a clean marketing landing page
-- a simple order system
-- direct business notifications
-- admin-managed content updates
-- low-complexity architecture suitable for small businesses
+## Available scripts
 
-It keeps the technology stack approachable while still supporting real business workflows.
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start the development server. |
+| `pnpm build` | Create a production build. |
+| `pnpm start` | Serve the production build. |
+| `pnpm lint` | Run ESLint. |
+| `pnpm typecheck` | Run the TypeScript compiler without emitting files. |
+| `pnpm format` | Format TypeScript and TSX files with Prettier. |
 
-## Summary
+## Project layout
 
-Hatika Food is a lightweight food commerce platform that enables a local food brand to sell products online with minimal complexity. It provides a customer-friendly shopping experience, a simple but protected admin dashboard, and backend integrations that help the business respond quickly to incoming orders.
-
-This software is especially suitable for small businesses that need:
-
-- online product display
-- easy order collection
-- quick customer communication
-- simple ecommerce management without a heavy enterprise setup
-
-## License
-
-This project is currently intended for internal or project-specific use unless otherwise specified by the owner.
-
-## Contact / Ownership
-
-This README reflects the structure and workflows implemented in the current project. If you want, the next step can be to add:
-
-- a proper screenshot section
-- a deployment guide for Vercel
-- a short admin user guide in Bangla
-- a feature roadmap
-- a changelog
+```text
+app/                 Next.js routes, layouts, and API route adapter
+components/          Shared UI, admin navigation, and theme components
+server/config/       MongoDB, email, and R2 configuration
+server/controllers/  API request handlers
+server/models/       Mongoose models
+server/routes/       Hono user, product, and order routes
+server/srevices/     User, product, and order service logic
+server/middleware/   API authentication middleware
+validations/         Request validation schemas
+stores/              Client-side state stores
+```

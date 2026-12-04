@@ -1,55 +1,234 @@
-import type { SettingsDTO } from "@/lib/types";
-import { Phone } from "lucide-react";
-import Image from "next/image";
+"use client"
 
-export function HeroSection({ settings }: { settings: SettingsDTO }) {
-  const heroImage = settings.heroImageUrl || "/hero-organic-food.png";
+import { Button } from "@/components/ui/button"
+import { AnimatePresence, motion } from "framer-motion"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import Image from "next/image"
+import Link from "next/link"
+import { useEffect, useRef, useState } from "react"
+
+const heroSlides = [
+  {
+    src: "https://cdn.ghorerbazar.com/banner/5YSzm1796229893-light-1000x400.jpg",
+    alt: "Tiltil promotional banner, slide 1",
+    href: "/products/tiltil-honey-box-2",
+  },
+  {
+    src: "https://cdn.ghorerbazar.com/banner/0WMzX1796129559-dark-1000x400.png",
+    alt: "Tiltil promotional banner, slide 2",
+    href: "/products/tiltil-honey-box",
+  },
+]
+
+const heroFeatureImage = {
+  src: "https://cdn.ghorerbazar.com/banner/gfT361796230191-1583x1295.jpg",
+  href: "/products/tiltil-honey-box",
+}
+
+export function HeroSection() {
+  const [activeSlide, setActiveSlide] = useState(0)
+  const [slideDirection, setSlideDirection] = useState(1)
+  const pointerStartX = useRef<number | null>(null)
+  const swiped = useRef(false)
+  const autoplayTimer = useRef<number | null>(null)
+  const scheduleAutoplay = useRef<(delay: number) => void>(() => {})
+  const autoplayResumeTimer = useRef<number | null>(null)
+
+  useEffect(() => {
+    const scheduleNextSlide = (delay: number) => {
+      autoplayTimer.current = window.setTimeout(() => {
+        autoplayTimer.current = null
+        setSlideDirection(1)
+        setActiveSlide((current) => (current + 1) % heroSlides.length)
+        scheduleNextSlide(5000)
+      }, delay)
+    }
+
+    scheduleAutoplay.current = scheduleNextSlide
+    scheduleNextSlide(5000)
+
+    return () => {
+      if (autoplayTimer.current !== null) {
+        window.clearTimeout(autoplayTimer.current)
+      }
+      if (autoplayResumeTimer.current !== null) {
+        window.clearTimeout(autoplayResumeTimer.current)
+      }
+    }
+  }, [])
+
+  const pauseAutoplay = () => {
+    if (autoplayTimer.current !== null) {
+      window.clearTimeout(autoplayTimer.current)
+      autoplayTimer.current = null
+    }
+    if (autoplayResumeTimer.current !== null) {
+      window.clearTimeout(autoplayResumeTimer.current)
+    }
+    autoplayResumeTimer.current = window.setTimeout(() => {
+      autoplayResumeTimer.current = null
+      setSlideDirection(1)
+      setActiveSlide((current) => (current + 1) % heroSlides.length)
+      scheduleAutoplay.current(5000)
+    }, 10000)
+  }
+
+  const showPreviousSlide = () => {
+    pauseAutoplay()
+    setSlideDirection(-1)
+    setActiveSlide(
+      (current) => (current - 1 + heroSlides.length) % heroSlides.length
+    )
+  }
+
+  const showNextSlide = () => {
+    pauseAutoplay()
+    setSlideDirection(1)
+    setActiveSlide((current) => (current + 1) % heroSlides.length)
+  }
+
   return (
-    <section className="relative overflow-hidden">
-      <div className="mx-auto grid w-full max-w-6xl items-center px-4 pt-8 md:grid-cols-2 md:pt-10">
-        <div className="flex flex-col gap-6 text-center md:text-left">
-          <span className="mx-auto w-fit rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-foreground md:mx-0">
-            শতভাগ খাঁটি ও প্রাকৃতিক
-          </span>
-          <h1 className="text-balance text-4xl font-bold leading-tight text-foreground sm:text-5xl">
-            {settings.heroHeadline}
-          </h1>
-          <p className="text-pretty text-lg text-muted-foreground">
-            {settings.heroDescription}
-          </p>
-          <div className="flex flex-col items-center gap-3 sm:flex-row md:justify-start">
-            <a
-              href="#order"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:scale-[1.03]"
+    <section className="pt-22 pb-8 md:pt-26">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-5 lg:grid-cols-[2.05fr_1fr] lg:px-8">
+        <div
+          className="group relative aspect-5/2 cursor-pointer touch-pan-y overflow-hidden rounded-lg select-none"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Promotional banners"
+          onPointerEnter={pauseAutoplay}
+          onPointerMove={pauseAutoplay}
+          onFocusCapture={pauseAutoplay}
+          onPointerDown={(event) => {
+            if (event.pointerType === "mouse" && event.button !== 0) return
+            pauseAutoplay()
+            if (
+              event.target instanceof Element &&
+              event.target.closest("button")
+            ) {
+              return
+            }
+            pointerStartX.current = event.clientX
+            swiped.current = false
+            if (
+              !(event.target instanceof Element) ||
+              !event.target.closest("a")
+            ) {
+              event.currentTarget.setPointerCapture(event.pointerId)
+            }
+          }}
+          onPointerUp={(event) => {
+            if (pointerStartX.current === null) return
+            const distance = event.clientX - pointerStartX.current
+            pointerStartX.current = null
+            if (Math.abs(distance) < 40) return
+            swiped.current = true
+            if (distance > 0) showPreviousSlide()
+            else showNextSlide()
+          }}
+          onPointerCancel={() => {
+            pointerStartX.current = null
+            swiped.current = false
+          }}
+        >
+          <AnimatePresence initial={false} custom={slideDirection}>
+            <motion.div
+              key={activeSlide}
+              custom={slideDirection}
+              variants={{
+                enter: (direction: number) => ({
+                  x: direction > 0 ? "100%" : "-100%",
+                }),
+                center: { x: "0%" },
+                exit: (direction: number) => ({
+                  x: direction > 0 ? "-100%" : "100%",
+                }),
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.65, ease: [0.22, 0.61, 0.36, 1] }}
+              className="absolute inset-0"
             >
-              এখনই অর্ডার করুন
-            </a>
-            <a
-              href={`tel:${settings.contactPhone}`}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-primary/30 bg-card px-6 text-base font-semibold text-primary transition-colors hover:bg-secondary"
-            >
-              <Phone className="h-4 w-4" />
-              {settings.contactPhone}
-            </a>
+              <Link
+                href={heroSlides[activeSlide].href}
+                className="absolute inset-0"
+                draggable={false}
+                onClickCapture={(event) => {
+                  if (swiped.current) {
+                    event.preventDefault()
+                    swiped.current = false
+                  }
+                }}
+              >
+                <Image
+                  src={heroSlides[activeSlide].src}
+                  alt={heroSlides[activeSlide].alt}
+                  className="object-cover"
+                  fill
+                  sizes="(min-width: 1280px) 820px, (min-width: 1024px) 65vw, 100vw"
+                  draggable={false}
+                  preload={activeSlide === 0}
+                  unoptimized
+                />
+              </Link>
+            </motion.div>
+          </AnimatePresence>
+          <button
+            type="button"
+            aria-label="Previous banner"
+            onClick={showPreviousSlide}
+            className="pointer-events-none absolute top-1/2 left-0 z-10 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center bg-white/90 text-orange-600 opacity-0 transition-opacity group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 hover:bg-white"
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next banner"
+            onClick={showNextSlide}
+            className="pointer-events-none absolute top-1/2 right-0 z-10 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center bg-white/90 text-orange-600 opacity-0 transition-opacity group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 hover:bg-white"
+          >
+            <ChevronRight className="size-5" />
+          </button>
+          <div className="absolute bottom-4 left-4 flex items-center gap-2">
+            {heroSlides.map((slide, index) => (
+              <button
+                key={slide.src}
+                type="button"
+                aria-label={`Go to banner ${index + 1}`}
+                aria-current={activeSlide === index ? "true" : undefined}
+                onClick={() => {
+                  if (index === activeSlide) return
+                  pauseAutoplay()
+                  setSlideDirection(index > activeSlide ? 1 : -1)
+                  setActiveSlide(index)
+                }}
+                className={`relative z-10 size-2.5 rounded-full transition ${
+                  activeSlide === index
+                    ? "bg-orange-500"
+                    : "bg-white/80 hover:bg-white"
+                }`}
+              />
+            ))}
           </div>
         </div>
-        {/* <div className="relative">
-          <div
-            className="absolute -inset-4 rounded-[2.5rem] bg-accent/40 blur-2xl"
-            aria-hidden
-          />
-          <div className="relative overflow-hidden rounded-[2rem] border border-border/60 bg-card shadow-xl">
+        <div className="relative hidden aspect-1583/1295 overflow-hidden rounded-lg lg:block">
+          <Link
+            href={heroFeatureImage.href}
+            className="absolute inset-0"
+            draggable={false}
+          >
             <Image
-              src={heroImage || "/placeholder.svg"}
-              alt="হাটিকা ফুডসের খাঁটি পণ্যসমূহ"
-              width={720}
-              height={560}
-              priority
+              src={heroFeatureImage.src}
+              alt="Featured product"
               className="h-full w-full object-cover"
+              width={1583}
+              height={1295}
+              sizes="(min-width: 1280px) 400px, 33vw"
+              unoptimized
             />
-          </div>
-        </div> */}
+          </Link>
+        </div>
       </div>
     </section>
-  );
+  )
 }
