@@ -1,5 +1,5 @@
 import Image from "next/image";
-const logo = "/logo.jpg";
+const logo = "/hatika-logo.png"
 
 export default function LoadingPage() {
   return (

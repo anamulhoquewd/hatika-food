@@ -33,8 +33,8 @@ import {
 } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
-import { toast } from "sonner"
 import { useEffect, useRef, useState } from "react"
+import { toast } from "sonner"
 
 export function ProductDetailPage({ slug }: { slug: string }) {
   const product = useProductStore((state) => state.product)
@@ -97,6 +97,9 @@ export function ProductDetailPage({ slug }: { slug: string }) {
   )
 }
 
+const freeDeliveryThreshold =
+  process.env.NEXT_PUBLIC_FREE_DELIVERY_THRESHOLD || "1500"
+
 function DeliveryInfo() {
   const items = [
     [Clock3, "Inside Dhaka", "1-2 days"],
@@ -105,7 +108,7 @@ function DeliveryInfo() {
     [
       PackageCheck,
       "Delivery Charge",
-      "Dhaka ৳ 60, Outside ৳ 120; ৳ 1500+ Free",
+      `${process.env.DHAKA_DELIVERY_CHARGE}, Outside ${process.env.OUTSIDE_DHAKA_DELIVERY_CHARGE}; ${freeDeliveryThreshold}+ Free`,
     ],
   ] as const
   return (
@@ -445,7 +448,7 @@ export function ProductDetail({
                   className="w-fit justify-center rounded"
                 >
                   <Link
-                    href="https://wa.me/8801932918558"
+                    href="https://wa.me/8801580965762"
                     target="_blank"
                     rel="noreferrer"
                     className="flex items-center justify-center gap-2 text-base font-semibold text-primary"

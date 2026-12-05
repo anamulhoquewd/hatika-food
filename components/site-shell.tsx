@@ -29,7 +29,6 @@ import {
   Store,
   Trash2,
 } from "lucide-react"
-import { useTheme } from "next-themes"
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useState } from "react"
@@ -61,9 +60,15 @@ export function Header({ solid = false }: { solid?: boolean }) {
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
           <Link
             href="/"
-            className="font-display text-3xl font-bold text-primary italic"
+            className="relative flex h-10 w-32 items-center justify-center md:h-12 md:w-40"
           >
-            Tiltil
+            <Image
+              src="/hatika-logo.png"
+              className="h-full w-full object-contain"
+              alt="Logo"
+              width={500}
+              height={500}
+            />
           </Link>
           <nav className="hidden items-center gap-8 md:flex">
             {nav.map(([label, href]) => (
@@ -78,14 +83,14 @@ export function Header({ solid = false }: { solid?: boolean }) {
           </nav>
           <div className="flex items-center gap-2">
             <a
-              href="tel:+8801932918558"
+              href="tel:+8801580965762"
               className="hidden items-center gap-2 text-sm font-semibold text-foreground/75 lg:flex"
             >
               <Phone className="size-4" />
-              01932-918558
+              01580-965762
             </a>
             <a
-              href="https://wa.me/8801932918558"
+              href="https://wa.me/8801580965762"
               aria-label="WhatsApp"
               className="text-cream hidden size-9 items-center justify-center rounded-full bg-[#6f8d54] transition-transform hover:scale-105 sm:flex"
             >
@@ -126,7 +131,7 @@ export function Header({ solid = false }: { solid?: boolean }) {
           >
             <SheetHeader className="p-0">
               <SheetTitle className="text-left font-display text-2xl text-primary italic">
-                Tiltil
+                Hatika
               </SheetTitle>
             </SheetHeader>
             <nav className="mt-8 flex flex-col gap-5">
@@ -141,12 +146,12 @@ export function Header({ solid = false }: { solid?: boolean }) {
                 </Link>
               ))}
               <Separator />
-              <a href="tel:+8801932918558" className="flex items-center gap-3">
+              <a href="tel:+8801580965762" className="flex items-center gap-3">
                 <Phone className="size-5 text-primary" />
-                01932-918558
+                01580-965762
               </a>
               <a
-                href="https://wa.me/8801932918558"
+                href="https://wa.me/8801580965762"
                 className="flex items-center gap-3"
               >
                 <MessageCircle className="size-5 text-[#6f8d54]" />
@@ -200,13 +205,19 @@ export function Header({ solid = false }: { solid?: boolean }) {
   )
 }
 
+const freeDeliveryThreshold =
+  process.env.NEXT_PUBLIC_FREE_DELIVERY_THRESHOLD || "1500"
+
 export function CartDrawer() {
   const { items, isOpen, close, setQuantity, remove } = useCartStore()
   const subtotal = items.reduce(
     (a, i) => a + (i.salePrice ?? i.price) * i.quantity,
     0
   )
-  const progress = Math.min(100, (subtotal / 1500) * 100)
+  const progress = Math.min(
+    100,
+    (subtotal / parseInt(freeDeliveryThreshold)) * 100
+  )
   return (
     <Sheet open={isOpen} onOpenChange={(v) => !v && close()}>
       <SheetContent className="flex w-full flex-col gap-0 bg-background p-4 sm:max-w-xl!">
@@ -323,7 +334,7 @@ export function CartDrawer() {
             </div>
 
             <div className="border-t border-border pt-5">
-              {Math.max(0, 1500 - subtotal) === 0 ? (
+              {Math.max(0, parseInt(freeDeliveryThreshold) - subtotal) === 0 ? (
                 <p className="mb-2 text-sm text-muted-foreground">
                   You get free delivery! 🎉
                 </p>
@@ -331,8 +342,11 @@ export function CartDrawer() {
                 <>
                   {" "}
                   <p className="mb-2 text-xs text-muted-foreground">
-                    Add {formatPrice(Math.max(0, 1500 - subtotal))} more to get
-                    free delivery!
+                    Add{" "}
+                    {formatPrice(
+                      Math.max(0, parseInt(freeDeliveryThreshold) - subtotal)
+                    )}{" "}
+                    more to get free delivery!
                   </p>
                   <Progress value={progress} />
                 </>
@@ -359,12 +373,13 @@ export function CartDrawer() {
 }
 
 export function Footer() {
+  const year = new Date().getFullYear()
   return (
     <footer id="contact" className="bg-[#F4EDDF] text-primary">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
         <div>
           <div className="font-display text-3xl font-bold text-primary italic">
-            Tiltil
+            Hatika
           </div>
           <div className="mt-1 h-1 w-8 rounded-full bg-[#7A8450]" />
           <p className="mt-5 max-w-xs text-sm leading-7 text-primary/90">
@@ -392,16 +407,16 @@ export function Footer() {
         <div>
           <h3 className="mb-5 font-semibold">Contact</h3>
           <div className="flex flex-col gap-3 text-sm text-primary/90">
-            <a href="tel:+8801932918558" className="flex items-center gap-2">
+            <a href="tel:+8801580965762" className="flex items-center gap-2">
               <Phone className="size-4" />
-              01932-918558
+              01580-965762
             </a>
             <a
-              href="mailto:anamulhoquewd@gmail.com"
+              href="mailto:hatikafood@gmail.com"
               className="flex items-center gap-2"
             >
               <Mail className="size-4" />
-              anamulhoquewd@gmail.com
+              hatikafood@gmail.com
             </a>
             <span className="flex items-center gap-2">
               <MapPin className="size-4" />
@@ -456,213 +471,10 @@ export function Footer() {
       </div>
       <div className="border-t border-primary/90">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-5 py-5 text-xs text-primary sm:flex-row lg:px-8">
-          <span>© 2024 Tiltil. All rights reserved.</span>
+          <span>© {year} Hatika. All rights reserved.</span>
           <span>Secure payment · Cash on delivery</span>
         </div>
       </div>
     </footer>
   )
 }
-
-// export function Storefront() {
-//   const add = useCartStore((s) => s.add)
-//   const products = useProductStore((s) => s.products)
-//   const loading = useProductStore((s) => s.loading)
-//   const error = useProductStore((s) => s.error)
-//   const fetchProducts = useProductStore((s) => s.fetchProducts)
-
-//   useEffect(() => {
-//     void fetchProducts()
-//   }, [fetchProducts])
-
-//   return (
-//     <>
-//       <Header />
-//       <main>
-//         <section className="relative overflow-hidden pt-28">
-//           <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_20%,rgba(201,138,43,0.18),transparent_38%),linear-gradient(180deg,var(--cream),var(--background))]" />
-//           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 pb-20 md:grid-cols-[1.05fr_.95fr] md:pb-28 lg:px-8">
-//             <div>
-//               <Badge
-//                 variant="secondary"
-//                 className="mb-5 rounded-full px-4 py-2"
-//               >
-//                 Nature's bounty delivered to your doorstep
-//               </Badge>
-//               <h1 className="max-w-xl text-5xl leading-[1.12] font-semibold tracking-tight md:text-7xl">
-//                 The taste of well-being,
-//                 <br />
-//                 <span className="text-primary">everyday.</span>
-//               </h1>
-//               <p className="mt-6 max-w-lg text-lg leading-8 text-muted-foreground">
-//                 Pure honey, almonds, ghee and seeds—carefully selected
-//                 nutritious foods for your family.
-//               </p>
-//               <div className="mt-8 flex flex-wrap gap-3">
-//                 <Button
-//                   render={<Link href="/products" />}
-//                   size="lg"
-//                   className="rounded-full px-7"
-//                 >
-//                   View Products <ArrowRight data-icon="inline-end" />
-//                 </Button>
-//                 <Button
-//                   render={<Link href="/about" />}
-//                   variant="outline"
-//                   size="lg"
-//                   className="rounded-full"
-//                 >
-//                   Learn More <ArrowRight data-icon="inline-end" />
-//                 </Button>
-//               </div>
-//             </div>
-//             <div className="relative mx-auto w-full max-w-md">
-//               <div className="aspect-square rounded-4xl bg-[#e9d7b6] p-5 shadow-[0_24px_80px_rgba(61,43,31,0.14)]">
-//                 {products[0]?.images[0] && (
-//                   <Image
-//                     src={products[0].images[0]}
-//                     alt={products[0].name}
-//                     className="size-full rounded-3xl object-cover"
-//                     width={300}
-//                     height={300}
-//                   />
-//                 )}
-//               </div>
-//               <div className="absolute -bottom-4 -left-3 rounded-2xl bg-card px-4 py-3 shadow-lg">
-//                 <p className="text-xs text-muted-foreground">Our commitment</p>
-//                 <p className="font-semibold">Purity · Care · Taste</p>
-//               </div>
-//             </div>
-//           </div>
-//         </section>
-//         <section id="products" className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-//           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-//             <div>
-//               <p className="mb-2 text-sm font-bold tracking-[0.2em] text-primary uppercase">
-//                 Our Favorites
-//               </p>
-//               <h2 className="text-4xl font-semibold">Favorite Products</h2>
-//             </div>
-//             <Link
-//               href="/products"
-//               className="text-sm font-semibold text-primary"
-//             >
-//               View All Products <ArrowRight className="ml-1 inline size-4" />
-//             </Link>
-//           </div>
-//           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-//             {loading && products.length === 0 && (
-//               <p className="col-span-full text-sm text-muted-foreground">
-//                 Loading products...
-//               </p>
-//             )}
-//             {error && (
-//               <p
-//                 role="alert"
-//                 className="col-span-full text-sm text-destructive"
-//               >
-//                 {error}
-//               </p>
-//             )}
-//             {!loading && !error && products.length === 0 && (
-//               <p className="col-span-full text-sm text-muted-foreground">
-//                 No products available at the moment.
-//               </p>
-//             )}
-//             {products.map((product, index) => (
-//               <motion.article
-//                 key={product.id}
-//                 initial={{ opacity: 0, y: 18 }}
-//                 whileInView={{ opacity: 1, y: 0 }}
-//                 viewport={{ once: true, margin: "-50px" }}
-//                 transition={{ delay: index * 0.04 }}
-//                 className="group rounded-2xl border border-border/90 bg-card p-3 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
-//               >
-//                 <div className="relative aspect-square overflow-hidden rounded-xl bg-secondary">
-//                   {product.images[0] && (
-//                     <Image
-//                       src={product.images[0]}
-//                       alt={product.name}
-//                       width={300}
-//                       height={300}
-//                       className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-//                     />
-//                   )}
-//                   {product.salePrice && (
-//                     <Badge className="absolute top-3 left-3">Sale</Badge>
-//                   )}
-//                 </div>
-//                 <div className="p-3">
-//                   <Link
-//                     href={`/products/${product.slug}`}
-//                     className="mt-1 block font-semibold"
-//                   >
-//                     {product.name}
-//                   </Link>
-//                   <div className="mt-3 flex items-center justify-between">
-//                     <div className="flex items-center gap-2">
-//                       <span className="font-bold text-primary">
-//                         {formatPrice(product.salePrice ?? product.price)}
-//                       </span>
-//                       {product.salePrice && (
-//                         <span className="text-xs text-muted-foreground line-through">
-//                           {formatPrice(product.price)}
-//                         </span>
-//                       )}
-//                     </div>
-//                     <Button
-//                       size="sm"
-//                       variant="secondary"
-//                       onClick={() => {
-//                         add(product)
-//                         toast.success("পণ্যটি ব্যাগে যোগ হয়েছে")
-//                       }}
-//                     >
-//                       Add to Cart
-//                     </Button>
-//                   </div>
-//                 </div>
-//               </motion.article>
-//             ))}
-//           </div>
-//         </section>
-//         <section className="bg-secondary/60">
-//           <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:items-center lg:px-8">
-//             <div className="rounded-4xl bg-[#d9c6a5] p-5">
-//               {(products[1]?.images[0] ?? products[0]?.images[0]) && (
-//                 <Image
-//                   width={400}
-//                   height={300}
-//                   src={products[1]?.images[0] ?? products[0]?.images[0]}
-//                   alt={products[1]?.name ?? products[0]?.name ?? "Tiltil"}
-//                   className="aspect-4/3 w-full rounded-3xl object-cover"
-//                 />
-//               )}
-//             </div>
-//             <div>
-//               <p className="mb-2 text-sm font-bold tracking-[0.2em] text-primary uppercase">
-//                 About Us
-//               </p>
-//               <h2 className="text-4xl leading-tight font-semibold">
-//                 Food is More Than Just Food,
-//                 <br />
-//                 It's Care and Love.
-//               </h2>
-//               <p className="mt-5 leading-8 text-muted-foreground">
-//                 Tiltil started with a simple belief—good food doesn't have to
-//                 travel far, it just needs to reach the right hands. We are
-//                 committed to bringing you the finest, handpicked ingredients
-//                 that nourish your body and delight your taste buds.
-//               </p>
-//               <Button variant="link" className="mt-4 px-0 text-primary">
-//                 Learn More <ArrowRight data-icon="inline-end" />
-//               </Button>
-//             </div>
-//           </div>
-//         </section>
-//       </main>
-//       <Footer />
-//       <CartDrawer />
-//     </>
-//   )
-// }

@@ -29,8 +29,8 @@ const productSchema: mongoose.Schema<IProduct> = new mongoose.Schema(
     weight: { type: String, trim: true },
     category: {
       type: String,
-      enum: ["বাদাম", "মধু", "ঘি", "বীজ", "অর্গানিক আইটেম"],
-      default: "অর্গানিক আইটেম",
+      enum: ["nuts", "honey", "ghee", "seeds", "spices", "organic", "gur"],
+      default: "organic",
     },
   },
   { timestamps: true }

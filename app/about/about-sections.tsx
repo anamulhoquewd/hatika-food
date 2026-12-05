@@ -49,7 +49,7 @@ export type AboutContent = {
       icon: StepIcon
     }>
   }
-  whyTiltil: {
+  WhyHatika: {
     eyebrow: string
     title: string
     description: string
@@ -125,7 +125,7 @@ export function AboutHero({ content }: { content: AboutContent["hero"] }) {
             {!imageFailed && (
               <Image
                 // TODO: Replace this placeholder with a real farm or product photo.
-                src="/honey-box.jpg"
+                src="/honey-nuts.png"
                 alt={content.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 46vw"
@@ -285,19 +285,19 @@ export function HowWeWork({ content }: { content: AboutContent["howWeWork"] }) {
   )
 }
 
-export function WhyTiltil({ content }: { content: AboutContent["whyTiltil"] }) {
+export function WhyHatika({ content }: { content: AboutContent["WhyHatika"] }) {
   const shouldReduceMotion = useReducedMotion()
 
   return (
     <section
-      id="why-tiltil"
+      id="why-hatika"
       className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16 lg:px-8"
     >
       <Reveal>
         <p className="text-sm font-bold tracking-[0.18em] text-primary uppercase">
           {content.eyebrow}
         </p>
-        <h2 className="mt-3 text-3xl font-display font-semibold tracking-tight sm:text-4xl">
+        <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
           {content.title}
         </h2>
         <p className="mt-4 leading-8 text-muted-foreground">

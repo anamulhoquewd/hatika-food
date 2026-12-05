@@ -124,7 +124,7 @@ const makeId = () =>
 function FieldError({ children }: { children?: string }) {
   if (!children) return null
   return (
-    <p role="alert" className="text-destructive mt-1.5 text-xs font-medium">
+    <p role="alert" className="mt-1.5 text-xs font-medium text-destructive">
       {children}
     </p>
   )
@@ -386,7 +386,7 @@ function ProductImageUploader({
                     onChange(images.filter((item) => item.id !== image.id))
                   }}
                   aria-label="ছবি সরান"
-                  className="text-destructive flex size-7 items-center justify-center rounded-lg bg-background/90 shadow-sm"
+                  className="flex size-7 items-center justify-center rounded-lg bg-background/90 text-destructive shadow-sm"
                 >
                   <Trash2 className="size-3.5" />
                 </button>
@@ -444,7 +444,7 @@ export function ProductForm({ product }: { product?: AdminProduct }) {
         product?.salePrice !== undefined ? String(product.salePrice) : "",
       stock: product ? String(product.stock) : "0",
       weight: product?.weight ?? "",
-      category: product?.category ?? "বাদাম",
+      category: product?.category ?? "nuts",
       isActive: product?.isActive ?? true,
     },
   })
@@ -812,14 +812,18 @@ export function ProductForm({ product }: { product?: AdminProduct }) {
                     >
                       <SelectTrigger
                         id="product-category"
-                        className="mt-2 h-10 w-full rounded-xl"
+                        className="mt-2 h-10 w-full rounded-xl capitalize"
                         aria-invalid={Boolean(errors.category)}
                       >
                         <SelectValue placeholder="ক্যাটাগরি নির্বাচন করুন" />
                       </SelectTrigger>
                       <SelectContent>
                         {productCategories.map((category) => (
-                          <SelectItem key={category} value={category}>
+                          <SelectItem
+                            className="capitalize"
+                            key={category}
+                            value={category}
+                          >
                             {category}
                           </SelectItem>
                         ))}
@@ -855,7 +859,7 @@ export function ProductForm({ product }: { product?: AdminProduct }) {
       </div>
 
       {product && (
-        <Card className="mt-6 rounded-2xl border border-destructive/30 bg-destructive/[0.03] shadow-none">
+        <Card className="mt-6 rounded-2xl border border-destructive/30 bg-destructive/3 shadow-none">
           <CardHeader className="flex flex-row items-center justify-between gap-4">
             <div>
               <CardTitle className="text-base text-destructive">

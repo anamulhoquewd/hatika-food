@@ -16,7 +16,7 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
 })
 export const metadata: Metadata = {
-  title: "Tiltil — স্বাস্থ্যকর খাবার, প্রতিদিন",
+  title: "Hatika — স্বাস্থ্যকর খাবার, প্রতিদিন",
   description:
     "বিশুদ্ধ মধু, বাদাম, ঘি আর বীজ—আপনার পরিবারের জন্য যত্ন করে বাছাই করা স্বাস্থ্যকর খাবার।",
   generator: "Dev ~ Anam",

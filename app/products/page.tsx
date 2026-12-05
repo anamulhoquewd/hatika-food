@@ -107,7 +107,7 @@ export default function ProductsPage() {
               ))}
             </div>
             <Link
-              href="https://wa.me/8801932918558"
+              href="https://wa.me/8801580965762"
               target="_blank"
               className="w-full sm:w-auto"
             >

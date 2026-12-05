@@ -71,7 +71,7 @@ export const useCartStore = create<CartStore>()(
       close: () => set({ isOpen: false }),
     }),
     {
-      name: "tiltil-cart",
+      name: "hatika-cart",
       storage: createJSONStorage(() => localStorage),
       version: 1,
       migrate: () => ({ items: [], isOpen: false }),

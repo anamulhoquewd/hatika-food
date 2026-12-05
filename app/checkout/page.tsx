@@ -119,6 +119,8 @@ interface OrderResponse {
 const subscribeToHydration = () => () => {}
 const getHydratedSnapshot = () => true
 const getServerHydratedSnapshot = () => false
+const freeDeliveryThreshold =
+  process.env.NEXT_PUBLIC_FREE_DELIVERY_THRESHOLD || "1500"
 
 function OrderSummary({
   items,
@@ -135,7 +137,13 @@ function OrderSummary({
     (sum, item) => sum + (item.salePrice ?? item.price) * item.quantity,
     0
   )
-  const delivery = subtotal >= 1500 ? 0 : district === "ঢাকা" ? 60 : 120
+  const delivery =
+    subtotal >= parseInt(freeDeliveryThreshold)
+      ? 0
+      : district === "ঢাকা"
+        ? 60
+        : 120
+
   return (
     <Card className="w-full min-w-0 rounded border-border/70 bg-card/80 shadow-sm lg:sticky lg:top-24">
       <CardHeader>

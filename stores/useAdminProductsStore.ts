@@ -4,11 +4,13 @@ import api from "@/axios/intercepter"
 import { create } from "zustand"
 
 export const productCategories = [
-  "বাদাম",
-  "মধু",
-  "ঘি",
-  "বীজ",
-  "অর্গানিক আইটেম",
+  "nuts",
+  "honey",
+  "ghee",
+  "seeds",
+  "spices",
+  "organic",
+  "gur",
 ] as const
 
 export type ProductCategory = (typeof productCategories)[number]
@@ -96,7 +98,7 @@ export function mapAdminProduct(product: ApiProduct): AdminProduct {
     salePrice: isOnSale ? product.price : undefined,
     stock: product.stock,
     weight: product.weight ?? "",
-    category: product.category ?? "অর্গানিক আইটেম",
+    category: product.category ?? "organic",
     isActive: product.isActive,
   }
 }

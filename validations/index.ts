@@ -173,11 +173,13 @@ export const optionalImagesSchema = z
   .default([])
 
 export const productCategoryZ = z.enum([
-  "বাদাম",
-  "মধু",
-  "ঘি",
-  "বীজ",
-  "অর্গানিক আইটেম",
+  "nuts",
+  "honey",
+  "ghee",
+  "seeds",
+  "spices",
+  "organic",
+  "gur",
 ])
 export type ProductCategory = z.infer<typeof productCategoryZ>
 

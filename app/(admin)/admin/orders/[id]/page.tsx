@@ -142,7 +142,7 @@ function OrderPrintSlip({ order }: { order: AdminOrder }) {
       <header className="flex items-start justify-between border-b border-black/20 pb-5">
         <div>
           <p className="font-display text-3xl font-bold text-[#3d2b1f] italic">
-            Tiltil
+            Hatika
           </p>
           <p className="mt-1 text-sm text-gray-600">অর্ডার স্লিপ</p>
         </div>
@@ -208,7 +208,7 @@ function OrderPrintSlip({ order }: { order: AdminOrder }) {
         </p>
       </div>
       <p className="mt-8 border-t border-black/20 pt-4 text-center text-xs text-gray-600">
-        Tiltil-এ অর্ডার করার জন্য ধন্যবাদ।
+        Hatika-এ অর্ডার করার জন্য ধন্যবাদ।
       </p>
     </section>
   )

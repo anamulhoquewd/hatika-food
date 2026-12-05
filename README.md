@@ -1,6 +1,6 @@
-# Tiltil
+# Hatika
 
-Tiltil is a Next.js storefront backed by a versioned Hono API for user, product, and cash-on-delivery order management.
+Hatika is a Next.js storefront backed by a versioned Hono API for user, product, and cash-on-delivery order management.
 
 ## Tech stack
 

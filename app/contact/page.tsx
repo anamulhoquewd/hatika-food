@@ -82,7 +82,7 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold">ফোন</p>
                   <a
-                    href="tel:+8801932918558"
+                    href="tel:+8801580965762"
                     className="mt-1 block text-muted-foreground hover:text-primary"
                   >
                     +880 1932-918558
@@ -98,7 +98,7 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold">হোয়াটসঅ্যাপ</p>
                   <Link
-                    href="https://wa.me/8801932918558"
+                    href="https://wa.me/8801580965762"
                     className="mt-1 block text-muted-foreground hover:text-primary"
                   >
                     দ্রুত উত্তর পেতে মেসেজ করুন
@@ -154,7 +154,7 @@ export default function ContactPage() {
                         name="phone"
                         type="tel"
                         required
-                        placeholder="01932918558"
+                        placeholder="01580965762"
                       />
                     </div>
                   </div>

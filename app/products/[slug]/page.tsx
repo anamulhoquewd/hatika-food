@@ -4,7 +4,7 @@ import { ProductDetailPage } from "./product-detail"
 type ProductRouteProps = { params: Promise<{ slug: string }> }
 
 export const metadata: Metadata = {
-  title: "Product | Tiltil",
+  title: "Product | Hatika",
 }
 
 export default async function ProductPage({ params }: ProductRouteProps) {

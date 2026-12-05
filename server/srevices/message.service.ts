@@ -46,7 +46,7 @@ export const register = async (body: MessageCreateInput) => {
       from: process.env.EMAIL_USER,
       to: process.env.EMAIL_USER,
       subject: "New Message Received",
-      text: `Hello Admin,\n\nA new message has been received with the following details:\n\nName: ${validData.data.name}\nEmail: ${validData.data.email}\nPhone: ${validData.data.phone ?? "N/A"}\nMessage: ${validData.data.message}\n\nBest regards,\nYour TILTIL E-commerce App`,
+      text: `Hello Admin,\n\nA new message has been received with the following details:\n\nName: ${validData.data.name}\nEmail: ${validData.data.email}\nPhone: ${validData.data.phone ?? "N/A"}\nMessage: ${validData.data.message}\n\nBest regards,\nYour HATIKA E-commerce App`,
     }
 
     await transporter.sendMail(mailOptions)

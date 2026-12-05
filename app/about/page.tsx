@@ -6,7 +6,7 @@ import {
   HowWeWork,
   MissionVision,
   OurStory,
-  WhyTiltil,
+  WhyHatika,
   type AboutContent,
 } from "./about-sections"
 
@@ -21,7 +21,7 @@ const aboutContent = {
   story: {
     eyebrow: "আমাদের যাত্রা",
     title: "একটি ছোট ভাবনা, একটি বড় প্রতিশ্রুতি",
-    text: "বাজারে খাবারের অভাব নেই, কিন্তু কোনটা সত্যিই খাঁটি, তা বোঝা কঠিন। এই চিন্তা থেকেই Tiltil-এর যাত্রা। আমরা চেয়েছি এমন একটি জায়গা তৈরি করতে, যেখানে আপনি চোখ বন্ধ করে ভরসা করতে পারেন। প্রতিটি পণ্য কোথা থেকে আসছে, কীভাবে প্যাক হচ্ছে, তা আমরা নিজেরা জানি এবং আপনাকেও জানাই।",
+    text: "বাজারে খাবারের অভাব নেই, কিন্তু কোনটা সত্যিই খাঁটি, তা বোঝা কঠিন। এই চিন্তা থেকেই Hatika-এর যাত্রা। আমরা চেয়েছি এমন একটি জায়গা তৈরি করতে, যেখানে আপনি চোখ বন্ধ করে ভরসা করতে পারেন। প্রতিটি পণ্য কোথা থেকে আসছে, কীভাবে প্যাক হচ্ছে, তা আমরা নিজেরা জানি এবং আপনাকেও জানাই।",
   },
   missionVision: {
     mission: {
@@ -34,7 +34,7 @@ const aboutContent = {
     },
   },
   values: {
-    eyebrow: "Tiltil",
+    eyebrow: "Hatika",
     title: "আমাদের মূল্যবোধ",
     items: [
       {
@@ -90,11 +90,11 @@ const aboutContent = {
       },
     ],
   },
-  whyTiltil: {
+  WhyHatika: {
     eyebrow: "আপনার আস্থাই আমাদের শক্তি",
-    title: "কেন Tiltil?",
+    title: "কেন Hatika?",
     description:
-      "প্রতিটি অর্ডারে যত্ন, মান এবং স্বচ্ছতা—যে কারণে আপনার পাশে Tiltil।",
+      "প্রতিটি অর্ডারে যত্ন, মান এবং স্বচ্ছতা—যে কারণে আপনার পাশে Hatika।",
     items: [
       "খাঁটি ও ভেজালমুক্ত পণ্য",
       "কৃষকের কাছ থেকে সরাসরি সংগ্রহ",
@@ -139,7 +139,7 @@ export default function AboutPage() {
         <MissionVision content={aboutContent.missionVision} />
         <CoreValues content={aboutContent.values} />
         <HowWeWork content={aboutContent.howWeWork} />
-        <WhyTiltil content={aboutContent.whyTiltil} />
+        <WhyHatika content={aboutContent.WhyHatika} />
         {/* <AboutStats content={aboutContent.stats} />
         <Testimonial content={aboutContent.testimonial} /> */}
         <AboutCta content={aboutContent.cta} />

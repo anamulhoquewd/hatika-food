@@ -27,7 +27,7 @@ export async function fileToBuffer(file: File) {
 
 export async function uploadSingleFile(
   file: File,
-  folder: string | undefined = "tiltil-uploads"
+  folder: string | undefined = "hatika-uploads"
 ) {
   try {
     if (!file) {

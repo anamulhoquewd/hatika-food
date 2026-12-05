@@ -119,13 +119,15 @@ export default function Page() {
               <div className="absolute -right-5 -bottom-5 size-full rounded-3xl border-2 border-primary/40" />
               {(products[1]?.images[0] ?? products[0]?.images[0]) && (
                 <Image
-                  src={"/tiltil-logo.png"}
+                  src={"/hatika-logo.jpeg"}
                   alt={
-                    products[1]?.name ?? products[0]?.name ?? "Tiltil-এর পণ্য"
+                    products[1]?.name ??
+                    products[0]?.name ??
+                    "A product of Hatika food"
                   }
                   width={1000}
                   height={1000}
-                  className="relative aspect-4/3 w-full rounded-3xl object-cover"
+                  className="relative aspect-square w-full rounded-3xl border-border object-cover"
                 />
               )}
             </motion.div>
@@ -142,7 +144,7 @@ export default function Page() {
                 <br />A Big Promise
               </h2>
               <p className="mt-6 leading-8 text-muted-foreground">
-                Tiltil started with a simple belief—good food doesn't have to
+                Hatika started with a simple belief—good food doesn't have to
                 travel far, it just needs to reach the right hands. We are
                 committed to bringing you the finest, handpicked ingredients
                 that nourish your body and delight your taste buds.
@@ -174,7 +176,7 @@ export default function Page() {
             <Button
               render={
                 <a
-                  href="https://wa.me/8801932918558"
+                  href="https://wa.me/8801580965762"
                   target="_blank"
                   rel="noreferrer"
                 />

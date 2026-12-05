@@ -10,19 +10,19 @@ import { useEffect, useRef, useState } from "react"
 const heroSlides = [
   {
     src: "https://cdn.ghorerbazar.com/banner/5YSzm1796229893-light-1000x400.jpg",
-    alt: "Tiltil promotional banner, slide 1",
-    href: "/products/tiltil-honey-box-2",
+    alt: "Hatika promotional banner, slide 1",
+    href: "/products/hatika-honey-box-2",
   },
   {
     src: "https://cdn.ghorerbazar.com/banner/0WMzX1796129559-dark-1000x400.png",
-    alt: "Tiltil promotional banner, slide 2",
-    href: "/products/tiltil-honey-box",
+    alt: "Hatika promotional banner, slide 2",
+    href: "/products/hatika-honey-box",
   },
 ]
 
 const heroFeatureImage = {
   src: "https://cdn.ghorerbazar.com/banner/gfT361796230191-1583x1295.jpg",
-  href: "/products/tiltil-honey-box",
+  href: "/products/hatika-honey-box",
 }
 
 export function HeroSection() {

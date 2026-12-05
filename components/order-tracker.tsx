@@ -194,7 +194,7 @@ export function OrderTracker({
           </Link>
           <div className="mb-7 text-center">
             <p className="text-sm font-semibold tracking-wide text-primary">
-              TILTIL ORDER CARE
+              HATIKA ORDER CARE
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               Track Your Order
@@ -285,7 +285,7 @@ export function OrderTracker({
           <p className="mt-5 text-center text-xs text-muted-foreground">
             Tracking ID not found?{" "}
             <Link
-              href="tel:+8801932918558"
+              href="tel:+8801580965762"
               className="font-semibold text-primary hover:underline"
             >
               +880 1932-918558
