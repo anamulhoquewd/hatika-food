@@ -1,38 +1,45 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import api from "@/axios/intercepter"
+import { defaultHeroSettings, type HeroSettings } from "@/lib/hero"
 import { AnimatePresence, motion } from "framer-motion"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 
-const heroSlides = [
-  {
-    src: "https://cdn.ghorerbazar.com/banner/5YSzm1796229893-light-1000x400.jpg",
-    alt: "Hatika promotional banner, slide 1",
-    href: "/products/hatika-honey-box-2",
-  },
-  {
-    src: "https://cdn.ghorerbazar.com/banner/0WMzX1796129559-dark-1000x400.png",
-    alt: "Hatika promotional banner, slide 2",
-    href: "/products/hatika-honey-box",
-  },
-]
-
-const heroFeatureImage = {
-  src: "https://cdn.ghorerbazar.com/banner/gfT361796230191-1583x1295.jpg",
-  href: "/products/hatika-honey-box",
+interface HeroSettingsResponse {
+  success: boolean
+  data: HeroSettings
+  message?: string
 }
 
 export function HeroSection() {
+  const [settings, setSettings] = useState(defaultHeroSettings)
+  const heroSlides = settings.slides
+  const heroFeatureImage = settings.featureImage
   const [activeSlide, setActiveSlide] = useState(0)
+  const activeSlideIndex = activeSlide % heroSlides.length
   const [slideDirection, setSlideDirection] = useState(1)
   const pointerStartX = useRef<number | null>(null)
   const swiped = useRef(false)
   const autoplayTimer = useRef<number | null>(null)
   const scheduleAutoplay = useRef<(delay: number) => void>(() => {})
   const autoplayResumeTimer = useRef<number | null>(null)
+
+  useEffect(() => {
+    api
+      .get<HeroSettingsResponse>("/hero")
+      .then(({ data }) => {
+        if (!data.success) {
+          throw new Error(data.message ?? "Hero settings request failed")
+        }
+        setSettings(data.data)
+      })
+      .catch((error: unknown) => {
+        console.error("Failed to load homepage hero settings:", error)
+      })
+  }, [])
 
   useEffect(() => {
     const scheduleNextSlide = (delay: number) => {
@@ -55,7 +62,7 @@ export function HeroSection() {
         window.clearTimeout(autoplayResumeTimer.current)
       }
     }
-  }, [])
+  }, [heroSlides.length])
 
   const pauseAutoplay = () => {
     if (autoplayTimer.current !== null) {
@@ -132,7 +139,7 @@ export function HeroSection() {
         >
           <AnimatePresence initial={false} custom={slideDirection}>
             <motion.div
-              key={activeSlide}
+              key={activeSlideIndex}
               custom={slideDirection}
               variants={{
                 enter: (direction: number) => ({
@@ -150,7 +157,7 @@ export function HeroSection() {
               className="absolute inset-0"
             >
               <Link
-                href={heroSlides[activeSlide].href}
+                href={heroSlides[activeSlideIndex].href}
                 className="absolute inset-0"
                 draggable={false}
                 onClickCapture={(event) => {
@@ -161,8 +168,8 @@ export function HeroSection() {
                 }}
               >
                 <Image
-                  src={heroSlides[activeSlide].src}
-                  alt={heroSlides[activeSlide].alt}
+                  src={heroSlides[activeSlideIndex].src}
+                  alt={heroSlides[activeSlideIndex].alt}
                   className="object-cover"
                   fill
                   sizes="(min-width: 1280px) 820px, (min-width: 1024px) 65vw, 100vw"
@@ -192,18 +199,18 @@ export function HeroSection() {
           <div className="absolute bottom-4 left-4 flex items-center gap-2">
             {heroSlides.map((slide, index) => (
               <button
-                key={slide.src}
+                key={`${slide.src}-${index}`}
                 type="button"
                 aria-label={`Go to banner ${index + 1}`}
-                aria-current={activeSlide === index ? "true" : undefined}
+                aria-current={activeSlideIndex === index ? "true" : undefined}
                 onClick={() => {
-                  if (index === activeSlide) return
+                  if (index === activeSlideIndex) return
                   pauseAutoplay()
-                  setSlideDirection(index > activeSlide ? 1 : -1)
+                  setSlideDirection(index > activeSlideIndex ? 1 : -1)
                   setActiveSlide(index)
                 }}
                 className={`relative z-10 size-2.5 rounded-full transition ${
-                  activeSlide === index
+                  activeSlideIndex === index
                     ? "bg-orange-500"
                     : "bg-white/80 hover:bg-white"
                 }`}
@@ -219,7 +226,7 @@ export function HeroSection() {
           >
             <Image
               src={heroFeatureImage.src}
-              alt="Featured product"
+              alt={heroFeatureImage.alt}
               className="h-full w-full object-cover"
               width={1583}
               height={1295}

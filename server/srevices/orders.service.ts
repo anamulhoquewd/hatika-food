@@ -123,7 +123,8 @@ export const createOrder = async (body: unknown) => {
       subtotal >=
       parseInt(process.env.NEXT_PUBLIC_FREE_DELIVERY_THRESHOLD as string)
         ? 0
-        : orderData.district === "ঢাকা"
+        : orderData.district === "Inside Dhaka" ||
+            orderData.district === "ঢাকা"
           ? 60
           : 120
     const order = await Order.create({
@@ -150,13 +151,13 @@ export const createOrder = async (body: unknown) => {
       from: process.env.EMAIL_USER,
       to: process.env.EMAIL_USER,
       subject: "New Order Received",
-      text: `Hello Admin,\n\nA new order has been created with the following details:\n\nOrder Number: ${order.orderNumber}\nTracking ID: ${order.trackingId}\nCustomer Name: ${order.customer.name}\nCustomer Phone: ${order.customer.phone}\nCustomer Email: ${order.customer.email ?? "N/A"}\nAddress: ${order.address}\nDistrict: ${order.district}\nNote: ${order.note ?? "N/A"}\nPayment Method: ${order.paymentMethod}\nSubtotal: ${order.subtotal}\nDelivery Fee: ${order.deliveryFee}\nTotal: ${order.total}\n\nBest regards,\nYour HATIKA E-commerce App`,
+      text: `Hello Admin,\n\nA new order has been created with the following details:\n\nOrder Number: ${order.orderNumber}\nTracking ID: ${order.trackingId}\nCustomer Name: ${order.customer.name}\nCustomer Phone: ${order.customer.phone}\nCustomer Email: ${order.customer.email ?? "N/A"}\nAddress: ${order.address}\nDelivery Area: ${order.district}\nNote: ${order.note ?? "N/A"}\nPayment Method: ${order.paymentMethod}\nSubtotal: ${order.subtotal}\nDelivery Fee: ${order.deliveryFee}\nTotal: ${order.total}\n\nBest regards,\nYour HATIKA E-commerce App`,
     }
 
     if (orderData.email) {
       mailOptions.to = orderData.email
       mailOptions.subject = "Your Order Confirmation"
-      mailOptions.text = `Hello ${order.customer.name},\n\nThank you for your order! Here are the details of your order:\n\nOrder Number: ${order.orderNumber}\nTracking ID: ${order.trackingId}\nAddress: ${order.address}\nDistrict: ${order.district}\nNote: ${order.note ?? "N/A"}\nPayment Method: ${order.paymentMethod}\nSubtotal: ${order.subtotal}\nDelivery Fee: ${order.deliveryFee}\nTotal: ${order.total}\n\nYou can track your order using the tracking ID provided above.\n\nBest regards,\nHATIKA E-commerce Team`
+      mailOptions.text = `Hello ${order.customer.name},\n\nThank you for your order! Here are the details of your order:\n\nOrder Number: ${order.orderNumber}\nTracking ID: ${order.trackingId}\nAddress: ${order.address}\nDelivery Area: ${order.district}\nNote: ${order.note ?? "N/A"}\nPayment Method: ${order.paymentMethod}\nSubtotal: ${order.subtotal}\nDelivery Fee: ${order.deliveryFee}\nTotal: ${order.total}\n\nYou can track your order using the tracking ID provided above.\n\nBest regards,\nHATIKA E-commerce Team`
     }
 
     await transporter.sendMail(mailOptions)

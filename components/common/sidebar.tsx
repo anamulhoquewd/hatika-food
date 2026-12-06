@@ -57,6 +57,11 @@ const data = {
         },
       ],
     },
+    {
+      title: "হিরো ব্যানার",
+      url: "/admin/hero",
+      icon: GalleryVerticalEnd,
+    },
   ],
 }
 

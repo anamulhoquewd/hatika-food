@@ -12,13 +12,6 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { formatPrice } from "@/lib/data"
 import { useCartStore } from "@/stores/useCartStore"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -29,73 +22,6 @@ import { useState, useSyncExternalStore } from "react"
 import { useForm, useWatch } from "react-hook-form"
 import { z } from "zod"
 
-const districts = [
-  "ঢাকা",
-  "ফরিদপুর",
-  "গাজীপুর",
-  "গোপালগঞ্জ",
-  "কিশোরগঞ্জ",
-  "মাদারীপুর",
-  "মানিকগঞ্জ",
-  "মুন্সিগঞ্জ",
-  "নারায়ণগঞ্জ",
-  "নরসিংদী",
-  "রাজবাড়ী",
-  "শরীয়তপুর",
-  "টাঙ্গাইল",
-  "বাগেরহাট",
-  "চুয়াডাঙ্গা",
-  "যশোর",
-  "ঝিনাইদহ",
-  "খুলনা",
-  "কুষ্টিয়া",
-  "মাগুরা",
-  "মেহেরপুর",
-  "নড়াইল",
-  "সাতক্ষীরা",
-  "বান্দরবান",
-  "ব্রাহ্মণবাড়িয়া",
-  "চাঁদপুর",
-  "চট্টগ্রাম",
-  "কুমিল্লা",
-  "কক্সবাজার",
-  "ফেনী",
-  "খাগড়াছড়ি",
-  "লক্ষ্মীপুর",
-  "নোয়াখালী",
-  "রাঙ্গামাটি",
-  "বগুড়া",
-  "জয়পুরহাট",
-  "নওগাঁ",
-  "নাটোর",
-  "চাঁপাইনবাবগঞ্জ",
-  "পাবনা",
-  "রাজশাহী",
-  "সিরাজগঞ্জ",
-  "দিনাজপুর",
-  "গাইবান্ধা",
-  "কুড়িগ্রাম",
-  "লালমনিরহাট",
-  "নীলফামারী",
-  "পঞ্চগড়",
-  "রংপুর",
-  "ঠাকুরগাঁও",
-  "জামালপুর",
-  "ময়মনসিংহ",
-  "নেত্রকোণা",
-  "শেরপুর",
-  "বরগুনা",
-  "বরিশাল",
-  "ভোলা",
-  "ঝালকাঠি",
-  "পটুয়াখালী",
-  "পিরোজপুর",
-  "হবিগঞ্জ",
-  "মৌলভীবাজার",
-  "সুনামগঞ্জ",
-  "সিলেট",
-]
-
 const schema = z.object({
   name: z.string().trim().min(2, "কমপক্ষে 2 অক্ষরের নাম লিখুন").max(100),
   phone: z
@@ -103,7 +29,7 @@ const schema = z.object({
     .regex(/^01[3-9]\d{8}$/, "সঠিক 11 সংখ্যার মোবাইল নাম্বার দিন"),
   email: z.string().email("সঠিক ইমেইল দিন").optional().or(z.literal("")),
   address: z.string().trim().min(8, "সম্পূর্ণ ঠিকানা লিখুন").max(500),
-  district: z.string().trim().min(1, "জেলা নির্বাচন করুন").max(100),
+  deliveryArea: z.string().trim().min(1, "Delivery area নির্বাচন করুন"),
   note: z.string().trim().max(500).optional(),
   payment: z.literal("cod"),
 })
@@ -124,12 +50,12 @@ const freeDeliveryThreshold =
 
 function OrderSummary({
   items,
-  district,
+  deliveryArea,
   form,
   loading,
 }: {
   items: ReturnType<typeof useCartStore.getState>["items"]
-  district: string
+  deliveryArea: string
   form: any
   loading: boolean
 }) {
@@ -140,7 +66,7 @@ function OrderSummary({
   const delivery =
     subtotal >= parseInt(freeDeliveryThreshold)
       ? 0
-      : district === "ঢাকা"
+      : deliveryArea === "Inside Dhaka"
         ? 60
         : 120
 
@@ -300,12 +226,15 @@ export default function CheckoutPage() {
       phone: "",
       email: "",
       address: "",
-      district: "",
+      deliveryArea: "",
       note: "",
       payment: "cod",
     },
   })
-  const district = useWatch({ control: form.control, name: "district" })
+  const deliveryArea = useWatch({
+    control: form.control,
+    name: "deliveryArea",
+  })
   // const subtotal = useMemo(
   //   () =>
   //     items.reduce(
@@ -324,7 +253,7 @@ export default function CheckoutPage() {
         phone: values.phone,
         email: values.email || undefined,
         address: values.address,
-        district: values.district,
+        district: values.deliveryArea,
         note: values.note || undefined,
         paymentMethod: values.payment,
         items: items.map((item) => ({
@@ -517,37 +446,38 @@ export default function CheckoutPage() {
                   )}
                 </div>
                 <div className="grid gap-2 sm:col-span-2">
-                  <Label>District</Label>
-                  <Select
-                    value={district}
-                    onValueChange={(value) =>
-                      form.setValue("district", value ?? "", {
-                        shouldValidate: true,
-                      })
-                    }
+                  <Label id="delivery-area-label">Delivery Area</Label>
+                  <div
+                    role="radiogroup"
+                    aria-labelledby="delivery-area-label"
+                    aria-invalid={!!form.formState.errors.deliveryArea}
+                    className="grid gap-3 sm:grid-cols-2"
                   >
-                    <SelectTrigger
-                      className="rounded"
-                      aria-invalid={!!form.formState.errors.district}
-                    >
-                      <SelectValue placeholder="Select District" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {districts.map((item) => (
-                        <SelectItem key={item} value={item}>
-                          {item}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  {form.formState.errors.district && (
+                    {["Inside Dhaka", "Outside Dhaka"].map((area) => (
+                      <Label
+                        key={area}
+                        htmlFor={`delivery-area-${area.toLowerCase().replace(" ", "-")}`}
+                        className="cursor-pointer rounded border border-input p-4"
+                      >
+                        <input
+                          id={`delivery-area-${area.toLowerCase().replace(" ", "-")}`}
+                          type="radio"
+                          value={area}
+                          {...form.register("deliveryArea")}
+                          className="accent-primary"
+                        />
+                        {area}
+                      </Label>
+                    ))}
+                  </div>
+                  {form.formState.errors.deliveryArea && (
                     <p className="text-xs text-destructive">
-                      {form.formState.errors.district.message}
+                      {form.formState.errors.deliveryArea.message}
                     </p>
                   )}
                   <p className="text-xs text-muted-foreground">
-                    * Free delivery on orders of ৳১৫০০ or more; Dhaka: ৳৬০,
-                    Outside Dhaka: ৳১২০
+                    * Free delivery on orders of ৳১৫০০ or more; Inside Dhaka:
+                    ৳৬০, Outside Dhaka: ৳১২০
                   </p>
                 </div>
                 <div className="grid gap-2 sm:col-span-2">
@@ -593,6 +523,7 @@ export default function CheckoutPage() {
                 </Label>
               </CardContent>
             </Card>
+
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <ShieldCheck className="size-4 text-primary" />
               Secure Order · Confirmation Call
@@ -601,7 +532,7 @@ export default function CheckoutPage() {
           <div className="order-1 flex min-w-0 flex-col gap-5 lg:sticky lg:top-24 lg:order-2">
             <OrderSummary
               items={items}
-              district={district}
+              deliveryArea={deliveryArea}
               form={form}
               loading={loading}
             />

@@ -9,6 +9,7 @@ import { cors } from "hono/cors"
 import { logger } from "hono/logger"
 import { prettyJSON } from "hono/pretty-json"
 import messageRoutes from "@/server/routes/message.route"
+import heroRoutes from "@/server/routes/hero.route"
 dotenv.config()
 
 const allowedOrigins =
@@ -50,6 +51,8 @@ app.route("/products", productRoutes)
 app.route("/orders", orderRoutes)
 // Messages
 app.route("/messages", messageRoutes)
+// Homepage hero configuration
+app.route("/hero", heroRoutes)
 // Global Error Handler
 app.onError((error, c) => {
   console.error("error: ", error)

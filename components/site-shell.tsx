@@ -60,15 +60,18 @@ export function Header({ solid = false }: { solid?: boolean }) {
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
           <Link
             href="/"
-            className="relative flex h-10 w-32 items-center justify-center md:h-12 md:w-40"
+            className="relative flex h-10 w-48 items-center md:h-12 md:justify-center"
           >
             <Image
               src="/hatika-logo.png"
-              className="h-full w-full object-contain"
+              className="h-full w-fit object-contain"
               alt="Logo"
               width={500}
               height={500}
             />
+            <h2 className="ml-2 text-base font-bold text-primary md:text-xl">
+              Hatika Food
+            </h2>
           </Link>
           <nav className="hidden items-center gap-8 md:flex">
             {nav.map(([label, href]) => (
@@ -420,13 +423,13 @@ export function Footer() {
             </a>
             <span className="flex items-center gap-2">
               <MapPin className="size-4" />
-              South Banasree, Dhaka, Bangladesh
+              Banasree, Dhaka, Bangladesh
             </span>
           </div>
           <div className="mt-5 flex gap-2">
             <Link
               aria-label="facebook"
-              href="https://facebook.com/tiltilfood"
+              href="https://facebook.com/hatikafood"
               target="_blank"
               rel="noreferrer"
               className="flex size-9 items-center justify-center rounded-full border border-primary/90"
@@ -461,7 +464,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
-              href="https://instagram.com/tiltilfood"
+              href="https://facebook.com/hatikafood"
               className="flex size-9 items-center justify-center rounded-full border border-primary/90"
             >
               <CircleFadingPlay className="size-4" />

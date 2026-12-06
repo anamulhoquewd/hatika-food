@@ -320,3 +320,43 @@ export const forgotPasswordZ = z.object({
 })
 
 export type IForgotPassowrd = z.infer<typeof forgotPasswordZ>
+
+const heroUrlZ = z
+  .url()
+  .trim()
+  .refine((value) => ["http:", "https:"].includes(new URL(value).protocol), {
+    message: "URL must use HTTP or HTTPS",
+  })
+
+const heroHrefZ = z
+  .string()
+  .trim()
+  .min(1, "A destination link is required")
+  .max(2048)
+  .refine(
+    (value) =>
+      (value.startsWith("/") &&
+        !value.startsWith("//") &&
+        !value.includes("\\")) ||
+      (() => {
+        try {
+          return ["http:", "https:"].includes(new URL(value).protocol)
+        } catch {
+          return false
+        }
+      })(),
+    { message: "Destination must be a relative path or HTTP(S) URL" }
+  )
+
+const heroSlideZ = z.object({
+  src: heroUrlZ,
+  alt: z.string().trim().min(1, "Alt text is required").max(200),
+  href: heroHrefZ,
+})
+
+export const heroSettingsZ = z.object({
+  slides: z.array(heroSlideZ).min(1, "At least one slide is required").max(10),
+  featureImage: heroSlideZ,
+})
+
+export type HeroSettingsInput = z.infer<typeof heroSettingsZ>

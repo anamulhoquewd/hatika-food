@@ -1,4 +1,5 @@
 import { Analytics } from "@vercel/analytics/next"
+import { MetaPixel } from "@/components/meta-pixel"
 import type { Metadata, Viewport } from "next"
 import { Fraunces, Hind_Siliguri } from "next/font/google"
 import { Toaster } from "sonner"
@@ -37,6 +38,7 @@ export default function RootLayout({
       <body className={`${hind.variable} ${fraunces.variable} antialiased`}>
         {children}
         <Toaster position="bottom-center" richColors />
+        <MetaPixel />
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>

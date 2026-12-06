@@ -35,7 +35,7 @@ export default function Page() {
       <Header />
       <main>
         <HeroSection />
-        <section className="border-y border-border/70 bg-card/50">
+        {/* <section className="border-y border-border/70 bg-card/50">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-5 py-7 md:grid-cols-4 lg:px-8">
             {[
               [ShieldCheck, "100% Original"],
@@ -52,7 +52,7 @@ export default function Page() {
               </div>
             ))}
           </div>
-        </section>
+        </section> */}
 
         <section
           id="products"
@@ -61,17 +61,17 @@ export default function Page() {
           <div className="mb-10 flex items-end justify-between gap-4">
             <div>
               <p className="mb-2 text-sm font-bold tracking-[.18em] text-primary">
-                Our Selection
+                আমাদের পণ্যসমূহ
               </p>
               <h2 className="text-3xl font-bold md:text-4xl">
-                Choose What You Need
+                যে পণ্যটি আপনি চান
               </h2>
             </div>
             <Link
               href="/products"
               className="hidden items-center gap-2 text-sm font-semibold text-primary sm:flex"
             >
-              View All Products <ArrowRight className="size-4" />
+              সকল পণ্য দেখুন <ArrowRight className="size-4" />
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-6">
@@ -94,7 +94,7 @@ export default function Page() {
             )}
             {!loading && !error && featured.length === 0 && (
               <p className="col-span-full text-sm text-muted-foreground">
-                No products available at the moment.
+                কোনো পণ্য পাওয়া যায়নি।
               </p>
             )}
             {featured.map((p) => (
@@ -105,10 +105,10 @@ export default function Page() {
             href="/products"
             className="mt-10 flex items-center justify-center gap-2 text-sm font-semibold text-primary sm:hidden"
           >
-            View All Products <ArrowRight className="size-4" />
+            সকল পণ্য দেখুন <ArrowRight className="size-4" />
           </Link>
         </section>
-        <section className="bg-secondary/60">
+        {/* <section className="bg-secondary/60">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 md:grid-cols-2 lg:px-8">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -137,11 +137,12 @@ export default function Page() {
               viewport={{ once: true }}
             >
               <p className="mb-3 text-sm font-bold tracking-[.18em] text-primary">
-                About Us
+                আমাদের সম্পর্কে
               </p>
               <h2 className="text-3xl leading-tight font-bold md:text-5xl">
-                A Small Vision,
-                <br />A Big Promise
+                একটি ছোট দৃষ্টিভঙ্গি,
+                <br />
+                একটি বড় প্রতিশ্রুতি
               </h2>
               <p className="mt-6 leading-8 text-muted-foreground">
                 Hatika started with a simple belief—good food doesn't have to
@@ -159,7 +160,7 @@ export default function Page() {
               </Button>
             </motion.div>
           </div>
-        </section>
+        </section> */}
         <section className="bg-primary">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 px-5 py-16 md:flex-row md:items-center lg:px-8">
             <div>
